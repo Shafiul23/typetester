@@ -1,6 +1,6 @@
+import { Button, Toast } from "@shafiul23/atoms";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Snackbar } from "@mui/material";
 import styles from "./Login.module.css";
 
 import { useAuth } from "../../context/AuthContext";
@@ -15,7 +15,7 @@ const Login: React.FC = () => {
   const [password, setPassword] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
-  const [openSnackbar, setOpenSnackbar] = useState(false);
+  const [openToast, setOpenToast] = useState(false);
 
   const navigate = useNavigate();
 
@@ -41,18 +41,18 @@ const Login: React.FC = () => {
           response?.message || "An unexpected error occurred. Please try again."
         );
         setPassword("");
-        setOpenSnackbar(true);
+        setOpenToast(true);
       }
     } catch (error) {
       setErrorMessage("An unexpected error occurred.");
-      setOpenSnackbar(true);
+      setOpenToast(true);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleCloseSnackbar = () => {
-    setOpenSnackbar(false);
+  const handleCloseToast = () => {
+    setOpenToast(false);
   };
 
   return (
@@ -93,13 +93,14 @@ const Login: React.FC = () => {
             <div className={styles.errorMessage}>{errorMessage}</div>
           )}
 
-          <button
+          <Button
             type="submit"
             disabled={loading}
+            fullWidth
             className={styles.submitButton}
           >
             Login
-          </button>
+          </Button>
         </form>
         {loading && <Loading />}
 
@@ -110,12 +111,13 @@ const Login: React.FC = () => {
           </Link>
         </div>
       </div>
-      <Snackbar
-        open={openSnackbar}
-        message={errorMessage || "Something went wrong"}
-        autoHideDuration={6000}
-        onClose={handleCloseSnackbar}
-      />
+      {openToast && (
+        <div className="notifications">
+          <Toast tone="negative" duration={6000} onDismiss={handleCloseToast}>
+            {errorMessage || "Something went wrong"}
+          </Toast>
+        </div>
+      )}
     </div>
   );
 };

@@ -1,9 +1,9 @@
+import { Button, Toast, EmptyState } from "@shafiul23/atoms";
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import styles from "./Profile.module.css";
 import { useNavigate } from "react-router-dom";
 import Loading from "../../components/Loading/Loading";
-import { Snackbar } from "@mui/material";
 
 interface Score {
   score_id: number;
@@ -20,7 +20,7 @@ const Profile: React.FC = () => {
   const [scores, setScores] = useState<Score[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [orderBy, setOrderBy] = useState<string>("created");
-  const [openSnackbar, setOpenSnackbar] = useState(false);
+  const [openToast, setOpenToast] = useState(false);
 
   const navigate = useNavigate();
 
@@ -52,7 +52,7 @@ const Profile: React.FC = () => {
       navigate("/login");
     } catch (err: any) {
       setErrorMessage(err.message);
-      setOpenSnackbar(true);
+      setOpenToast(true);
     }
   };
 
@@ -80,7 +80,7 @@ const Profile: React.FC = () => {
       } catch (err: any) {
         if (!active) return;
         setErrorMessage(err.message);
-        setOpenSnackbar(true);
+        setOpenToast(true);
       } finally {
         if (active) setLoading(false);
       }
@@ -90,8 +90,8 @@ const Profile: React.FC = () => {
     return () => { active = false; };
   }, [orderBy]);
 
-  const handleCloseSnackbar = () => {
-    setOpenSnackbar(false);
+  const handleCloseToast = () => {
+    setOpenToast(false);
   };
 
   if (loading) {
@@ -113,19 +113,19 @@ const Profile: React.FC = () => {
         <div className={styles.tableTitleContainer}>
           <h2 className={styles.tableTitle}>Your Scores</h2>
           {orderBy === "created" ? (
-            <button
-              className={styles.sortButton}
+            <Button
+              size="small" className={styles.sortButton}
               onClick={() => setOrderBy("score")}
             >
               Sort by Score
-            </button>
+            </Button>
           ) : (
-            <button
-              className={styles.sortButton}
+            <Button
+              size="small" className={styles.sortButton}
               onClick={() => setOrderBy("created")}
             >
               Sort by Date
-            </button>
+            </Button>
           )}
         </div>
         {scores.length > 0 ? (
@@ -158,23 +158,25 @@ const Profile: React.FC = () => {
             </tbody>
           </table>
         ) : (
-          <p className={styles.noScores}>No scores to display.</p>
+          <EmptyState title="No scores to display." />
         )}
       </div>
-      <button
+      <Button
         onClick={deleteProfile}
+        variant="secondary"
         className={styles.deleteButton}
         data-testid="delete-button"
       >
         Delete Profile
-      </button>
+      </Button>
 
-      <Snackbar
-        open={openSnackbar}
-        message={errorMessage || "Something went wrong"}
-        autoHideDuration={6000}
-        onClose={handleCloseSnackbar}
-      />
+      {openToast && (
+        <div className="notifications">
+          <Toast tone="negative" duration={6000} onDismiss={handleCloseToast}>
+            {errorMessage || "Something went wrong"}
+          </Toast>
+        </div>
+      )}
     </div>
   );
 };

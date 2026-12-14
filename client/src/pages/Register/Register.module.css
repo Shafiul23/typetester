@@ -74,23 +74,6 @@
   margin-top: 1.25rem;
 }
 
-.submitButton {
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-  padding: 0.75rem;
-  font-size: 1rem;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.submitButton:hover {
-  background-color: var(--color-accent-hover);
-}
-
 .loginRedirect {
   text-align: center;
   font-size: 0.9rem;

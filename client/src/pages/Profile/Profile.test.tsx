@@ -49,12 +49,12 @@ describe("Profile page tests", () => {
       </BrowserRouter>
     );
 
-    expect(screen.getByText(/loading/i)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(/loading/i);
     await waitFor(() => {
       screen.getByText(/Welcome, user1/i);
     });
     await waitFor(() => {
-      expect(screen.queryByText(/loading/i)).not.toBeInTheDocument();
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
     });
     expect(screen.getByText("60 s")).toBeInTheDocument();
     expect(screen.getByText("Unknown")).toBeInTheDocument();

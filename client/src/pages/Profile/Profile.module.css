@@ -46,19 +46,7 @@
 }
 
 .sortButton {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-  border: none;
-  border-radius: 0.25rem;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
   margin-top: 0.5rem;
-}
-
-.sortButton:hover {
-  background-color: var(--color-accent-hover);
 }
 
 .table {
@@ -91,24 +79,10 @@
   background-color: var(--color-background);
 }
 
-.noScores {
-  text-align: left;
-  color: var(--color-muted);
-  margin-top: 1rem;
-}
-
-.deleteButton {
-  background-color: var(--color-negative);
-  color: var(--color-on-accent);
-  border: none;
-  padding: 10px 20px;
+.deleteButton[data-variant="secondary"] {
   margin-top: 20px;
-  cursor: pointer;
-  border-radius: 5px;
-}
-
-.deleteButton:hover {
-  background-color: var(--color-negative-subtle);
+  border-color: var(--color-negative);
+  color: var(--color-negative);
 }
 
 .loading {

@@ -4,9 +4,7 @@
   "proxy": "http://localhost:5000",
   "private": true,
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@mui/material": "^6.3.0",
+    "@shafiul23/atoms": "0.3.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "bootstrap": "^5.3.3",
@@ -48,15 +46,23 @@
     "@babel/preset-env": "^7.26.0",
     "@babel/preset-react": "^7.26.3",
     "@babel/preset-typescript": "^7.26.0",
+    "@testing-library/dom": "^10.4.2",
     "@types/jest": "^29.5.14",
     "@types/node": "^18.19.130",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "babel-jest": "^29.7.0",
     "msw": "^2.7.0",
-    "serve": "^14.2.4"
+    "serve": "^14.2.4",
+    "typescript": "^4.9.5"
   },
   "jest": {
     "moduleNameMapper": {
+      "^@shafiul23/atoms$": "<rootDir>/node_modules/@shafiul23/atoms/dist/index.js",
       "^react-router-dom$": "<rootDir>/src/__mocks__/react-router-dom.js"
-    }
+    },
+    "transformIgnorePatterns": [
+      "node_modules/(?!@shafiul23/atoms/)"
+    ]
   }
 }

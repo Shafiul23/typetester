@@ -65,22 +65,6 @@
   color: var(--color-primary);
 }
 
-.toggleButton {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-  border: none;
-  border-radius: 0.25rem;
-  cursor: pointer;
-  box-sizing: border-box;
-}
-
-.toggleButton:hover {
-  background-color: var(--color-accent-hover);
-}
-
 .storyControls {
   display: flex;
   align-items: stretch;
