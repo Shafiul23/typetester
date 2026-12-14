@@ -52,7 +52,7 @@ describe("Leaderboard page tests", () => {
       </BrowserRouter>
     );
 
-    expect(screen.getByText(/loading/i)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(/loading/i);
     await screen.findByText(/user1/i);
     expect(screen.getByText(/user1/i)).toBeInTheDocument();
     expect(screen.getByText(/80/i)).toBeInTheDocument();

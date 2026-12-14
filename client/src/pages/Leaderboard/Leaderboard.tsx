@@ -1,3 +1,4 @@
+import { EmptyState } from "@shafiul23/atoms";
 import React, { useEffect, useState } from "react";
 import styles from "./Leaderboard.module.css";
 import Loading from "../../components/Loading/Loading";
@@ -95,7 +96,7 @@ const Leaderboard: React.FC = () => {
           </tbody>
         </table>
       ) : (
-        <div className={styles.noData}>No scores available.</div>
+        <EmptyState title="No scores available." />
       )}
     </div>
   );

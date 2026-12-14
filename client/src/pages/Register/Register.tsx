@@ -1,6 +1,6 @@
+import { Button, Toast } from "@shafiul23/atoms";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Snackbar } from "@mui/material";
 import { useAuth } from "../../context/AuthContext";
 import styles from "./Register.module.css";
 import Loading from "../../components/Loading/Loading";
@@ -17,7 +17,7 @@ const Register: React.FC = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState<boolean>(false);
   const [backendError, setBackendError] = useState<string | null>(null);
-  const [openSnackbar, setOpenSnackbar] = useState(false);
+  const [openToast, setOpenToast] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -34,14 +34,14 @@ const Register: React.FC = () => {
       const registerRes = await register(username, password);
       if (!registerRes?.success) {
         setBackendError(registerRes?.message || "Registration failed");
-        setOpenSnackbar(true);
+        setOpenToast(true);
         return;
       }
 
       const loginRes = await login(username, password);
       if (!loginRes?.success) {
         setBackendError(loginRes?.message || "Login failed");
-        setOpenSnackbar(true);
+        setOpenToast(true);
         navigate("/login");
         return;
       }
@@ -51,7 +51,7 @@ const Register: React.FC = () => {
         localStorage.setItem("token", token);
       } else {
         setBackendError("Authentication token not found.");
-        setOpenSnackbar(true);
+        setOpenToast(true);
         return;
       }
 
@@ -66,14 +66,14 @@ const Register: React.FC = () => {
       }
     } catch (err) {
       setBackendError("An unexpected error occurred.");
-      setOpenSnackbar(true);
+      setOpenToast(true);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleCloseSnackbar = () => {
-    setOpenSnackbar(false);
+  const handleCloseToast = () => {
+    setOpenToast(false);
   };
 
   return (
@@ -144,13 +144,13 @@ const Register: React.FC = () => {
           )}
 
           <div className={styles.buttonGroup}>
-            <button
+            <Button
               type="submit"
               disabled={loading}
-              className={styles.submitButton}
+              fullWidth
             >
               Register
-            </button>
+            </Button>
           </div>
           {loading && <Loading />}
 
@@ -165,12 +165,13 @@ const Register: React.FC = () => {
         </form>
       </div>
 
-      <Snackbar
-        open={openSnackbar}
-        message={backendError || "Something went wrong"}
-        autoHideDuration={6000}
-        onClose={handleCloseSnackbar}
-      />
+      {openToast && (
+        <div className="notifications">
+          <Toast tone="negative" duration={6000} onDismiss={handleCloseToast}>
+            {backendError || "Something went wrong"}
+          </Toast>
+        </div>
+      )}
     </div>
   );
 };

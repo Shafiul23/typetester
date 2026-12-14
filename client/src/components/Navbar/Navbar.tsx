@@ -1,3 +1,5 @@
+import { Button, ThemeSwitch, useTheme } from "@shafiul23/atoms";
+import { themeOptions } from "../../theme";
 import React, { useState } from "react";
 import HamburgerMenu from "react-hamburger-menu";
 import { useAuth } from "../../context/AuthContext";
@@ -5,6 +7,7 @@ import { Link, useNavigate } from "react-router-dom";
 import styles from "./Navbar.module.css";
 
 const Navbar: React.FC = () => {
+  const { theme, toggleTheme } = useTheme(themeOptions);
   const { userId, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -27,6 +30,8 @@ const Navbar: React.FC = () => {
           <span className={styles.brandPrimary}>Type</span>
           <span className={styles.brandSecondary}>Tester</span>
         </Link>
+
+        <ThemeSwitch theme={theme} onToggle={toggleTheme} />
 
         <HamburgerMenu
           isOpen={isMenuOpen}
@@ -82,12 +87,12 @@ const Navbar: React.FC = () => {
                   className={styles.navItem}
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  <button
+                  <Button variant="quiet"
                     onClick={handleLogout}
                     className={styles.logoutButton}
                   >
                     Logout
-                  </button>
+                  </Button>
                 </li>
               </>
             ) : (

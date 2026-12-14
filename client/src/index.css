@@ -1,37 +1,36 @@
 :root {
-  color-scheme: dark;
   /* Page, panels, menus, and hover states */
-  --color-background: #111111;
-  --color-surface: #1a1a18;
-  --color-surface-table: #1a1a1a;
-  --color-surface-raised: #242420;
-  --color-surface-hover: #2d2d27;
+  --color-background: var(--sm-background);
+  --color-surface: var(--sm-surface);
+  --color-surface-table: var(--sm-surface-table);
+  --color-surface-raised: var(--sm-surface-raised);
+  --color-surface-hover: var(--sm-surface-hover);
 
   /* Dividers versus visible control boundaries */
-  --color-divider: #36362f;
-  --color-control: #77776b;
+  --color-divider: var(--sm-divider);
+  --color-control: var(--sm-control);
 
   /* Text hierarchy: text-primary, text-secondary, text-muted */
-  --color-primary: #f5f5ef;
-  --color-secondary: #c2c2b5;
-  --color-muted: #969689;
+  --color-primary: var(--sm-primary);
+  --color-secondary: var(--sm-secondary);
+  --color-muted: var(--sm-muted);
 
   /* Brand */
-  --color-accent: #f7ce46;
-  --color-accent-text: #f7ce46;
-  --color-accent-hover: #ffdd67;
-  --color-accent-pressed: #e5b932;
-  --color-accent-subtle: #302a18;
-  --color-on-accent: #111111;
-  --color-focus-ring: #f7ce46;
+  --color-accent: var(--sm-accent);
+  --color-accent-text: var(--sm-accent-text);
+  --color-accent-hover: var(--sm-accent-hover);
+  --color-accent-pressed: var(--sm-accent-pressed);
+  --color-accent-subtle: var(--sm-accent-subtle);
+  --color-on-accent: var(--sm-on-accent);
+  --color-focus-ring: var(--sm-focus-ring);
 
   /* Market data and status */
-  --color-heartbeat: #34d399;
-  --color-positive: #34d399;
-  --color-positive-subtle: #1b3d2e;
-  --color-negative: #fb7185;
-  --color-negative-subtle: #48262c;
-  --color-warning: #f7ce46;
+  --color-heartbeat: var(--sm-heartbeat);
+  --color-positive: var(--sm-positive);
+  --color-positive-subtle: var(--sm-positive-subtle);
+  --color-negative: var(--sm-negative);
+  --color-negative-subtle: var(--sm-negative-subtle);
+  --color-warning: var(--sm-warning);
 }
 
 body {
@@ -53,3 +52,12 @@ input, textarea, select { background-color: var(--color-surface); color: var(--c
 input::placeholder, textarea::placeholder { color: var(--color-muted); }
 a { color: var(--color-accent-text); }
 :where(a, button, input, textarea, select):focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 3px; }
+
+.notifications {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  max-width: 28rem;
+  z-index: 1100;
+}
